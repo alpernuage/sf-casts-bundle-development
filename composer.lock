@@ -4,8 +4,36 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9d660bdb6b6dc25780f5f1dcc6d2961d",
+    "content-hash": "4720cb1eb42f90052e2142a34fad2f10",
     "packages": [
+        {
+            "name": "alp/object-translation-bundle",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "object-translation-bundle",
+                "reference": "d0f14ad4cf77f41a79eafdce2e01fb4a056bacc7"
+            },
+            "type": "symfony-bundle",
+            "autoload": {
+                "psr-4": {
+                    "Alp\\ObjectTranslationBundle\\": "src/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "alpernuage",
+                    "email": "alperakbulut@gmail.com"
+                }
+            ],
+            "description": "Translate your entities!",
+            "transport-options": {
+                "relative": true
+            }
+        },
         {
             "name": "composer/semver",
             "version": "3.4.3",
@@ -8759,7 +8787,9 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": [],
+    "stability-flags": {
+        "alp/object-translation-bundle": 20
+    },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
