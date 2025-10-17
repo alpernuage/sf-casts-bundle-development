@@ -8,6 +8,11 @@
             "Alp\\ObjectTranslationBundle\\": "src/"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "Alp\\ObjectTranslationBundle\\Tests\\": "tests/"
+        }
+    },
     "authors": [
         {
             "name": "alpernuage",

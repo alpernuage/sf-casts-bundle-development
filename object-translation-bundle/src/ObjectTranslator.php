@@ -30,6 +30,6 @@ final class ObjectTranslator
 
         // todo translate object
 
-        return $object;
+        return new TranslatedObject($object);
     }
 }
