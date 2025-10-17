@@ -11,8 +11,9 @@ use Symfony\Component\Routing\Attribute\Route;
 final class ArticleController extends AbstractController
 {
     #[Route('/', name: 'app_homepage')]
-    public function index(ArticleRepository $articles): Response
-    {
+    public function index(
+        ArticleRepository $articles,
+    ): Response {
         return $this->render('article/index.html.twig', [
             'articles' => $articles->findBy([], orderBy: ['publishedAt' => 'DESC']),
         ]);

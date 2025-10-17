@@ -1,34 +1,100 @@
 chapters:
-    installation:
-        tutsFirstStep: 1-add-symfony-translation
-        tutsLastStep: 1-html-lang
-    localized-routes:
-        tutsFirstStep: 2-route-attribute-lang-paths
-        tutsLastStep: 2-unprefixed-default
-    language-switcher:
-        tutsFirstStep: 2-disable-trailing-slash
-        tutsLastStep: 3-dynamic-language-switcher
-    translating-content:
-        tutsFirstStep: 4-inject-translator
-        tutsLastStep: 4-cleanup-articlecontroller
-    keys:
-        tutsFirstStep: 5-remove-exclaimation
-        tutsLastStep: 5-add-local-asteroids
-    placeholders-pluralization:
-        tutsFirstStep: 6-comment-count-placeholder
-        tutsLastStep: 6-reset-manual-count
-    html:
-        tutsFirstStep: 7-html-in-translation
-        tutsLastStep: 7-html-placeholders
-    debugging:
-        tutsFirstStep: 7-html-placeholders
-        tutsLastStep: 7-html-placeholders
-    extract-command:
-        tutsFirstStep: 9-add-translation-keys
-        tutsLastStep: 9-remove-xliff
-    providers:
-        tutsFirstStep: 10-add-crowdin
-        tutsLastStep: 10-add-crowdin
-    push-pull-translations:
-        tutsFirstStep: 11-pull-translations
-        tutsLastStep: 11-pull-translations
+    initialize-bundle:
+        tutsFirstStep: 1-add-composer-json
+        tutsLastStep: 1-add-composer-json
+    bundle-class:
+        tutsFirstStep: 2-bundle-class
+        tutsLastStep: 2-bundle-class
+    install-locally:
+        tutsFirstStep: 3-install-our-bundle
+        tutsLastStep: 3-install-our-bundle
+    bundle-service-class:
+        tutsFirstStep: 4-bundle-service-class
+        tutsLastStep: 4-inject-object-translator
+    wiring-bundle-services:
+        tutsFirstStep: 5-services-php
+        tutsLastStep: 5-configure-service-args
+    bundle-entity:
+        tutsFirstStep: 6-translation-base-entity
+        tutsLastStep: 6-translation-base-entity
+    bundle-entity-mapping:
+        tutsFirstStep: 7-base-entity-mapping
+        tutsLastStep: 7-base-entity-mapping
+    extend-bundle-entity:
+        tutsFirstStep: 8-app-translation-entity
+        tutsLastStep: 8-app-translation-entity
+    bundle-configuration:
+        tutsFirstStep: 9-translation-class-config
+        tutsLastStep: 9-info-example
+    configuration-validation:
+        tutsFirstStep: 10-required
+        tutsLastStep: 10-proper-class
+    utilizing-configuration:
+        tutsFirstStep: 11-require-translation-class
+        tutsLastStep: 11-remove-translator-dd
+    translated-object-wrapper:
+        tutsFirstStep: 11-create-translatedobject
+        tutsLastStep: 12-translatedobject-generics
+    unit-testing-translated-object:
+        tutsFirstStep: 12-return-translatedobject
+        tutsLastStep: 12-return-translatedobject
+    tdd-getter:
+        tutsFirstStep: 13-create-unit-test
+        tutsLastStep: 14-add-getter-test
+    tdd-translatedobject-translations:
+        tutsFirstStep: 13-call-logic
+        tutsLastStep: 15-call-logic
+    translatable-mapping:
+        tutsFirstStep: 16-mapping-attributes
+        tutsLastStep: 16-translation-factory
+    translation-logic:
+        tutsFirstStep: 17-add-translationsfor-method
+        tutsLastStep: 17-find-id
+    doctrine-get-id:
+        tutsFirstStep: 18-find-id
+        tutsLastStep: 18-find-id
+    twig-filter:
+        tutsFirstStep: 19-twig-filter
+        tutsLastStep: 20-refactor-using-filter
+    memoization:
+        tutsFirstStep: 20-memoization
+        tutsLastStep: 20-memoization
+    caching:
+        tutsFirstStep: 21-cache
+        tutsLastStep: 21-cache-tags
+    cache-configuration:
+        tutsFirstStep: 22-cache-config
+        tutsLastStep: 22-custom-cache-pool
+    refactor-object-translator:
+        tutsFirstStep: null
+        tutsLastStep: null
+    cache-warmup-command:
+        tutsFirstStep: null
+        tutsLastStep: null
+    export-command:
+        tutsFirstStep: null
+        tutsLastStep: null
+    import-command:
+        tutsFirstStep: null
+        tutsLastStep: null
+    bundle-dependencies:
+        tutsFirstStep: null
+        tutsLastStep: null
+    integration-testing:
+        tutsFirstStep: null
+        tutsLastStep: null
+    metadata-php-cs-fixer:
+        tutsFirstStep: null
+        tutsLastStep: null
+    static-analysis:
+        tutsFirstStep: null
+        tutsLastStep: null
+    github-actions:
+        tutsFirstStep: null
+        tutsLastStep: null
+    flex-recipe:
+        tutsFirstStep: null
+        tutsLastStep: null
+    publish-to-packagist:
+        tutsFirstStep: null
+        tutsLastStep: null

@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Read: {{ article.title }}{% endblock %}
+{% block title %}{{ 'article.show.title'|trans({'%title%': article.title}) }}{% endblock %}
 
 {% block body %}
 
@@ -11,7 +11,7 @@
             <div class="mr-4 flex items-baseline">
                 <span class="text-[#E53384] font-bold">{{ article.publishedAt|date('F j, Y') }}</span>
             </div>
-        
+
             <div class="flex items-baseline bg-[#2792dc] text-white p-1.5 rounded text-sm capitalize">
                 <i class="fa fa-rocket mr-1"></i>
                 {{ article.category.name }}
@@ -26,10 +26,10 @@
                     </ul>
                 </div>
             {% endif %}
-            
+
         </div>
         <div class="text-4xl font-medium my-3">{{ article.title }}</div>
-        
+
         <div class="flex items-center mt-3">
             <img class="rounded-full h-10 w-10" src="{{ asset('images/alien-profile.png') }}">
             <div class="ml-2 mr-9">{{ article.author }}</div>
@@ -46,14 +46,14 @@
     <div class="article-text max-w-4xl mx-auto">
         {{ article.content|markdown_to_html }}
 
-        <div class="mt-12 text-lg font-medium">Share:
+        <div class="mt-12 text-lg font-medium">{{ 'article.show.share'|trans }}:
             <i class="text-[#0286C4] pl-1 fa-brands fa-facebook"></i>
             <i class="text-[#0286C4] pl-1 fa-brands fa-bluesky"></i>
             <i class="text-[#0286C4] pl-1 fa-brands fa-reddit"></i>
             <i class="text-[#0286C4] pl-1 fa-solid fa-share-nodes"></i>
         </div>
 
-        <h3 class="my-6 text-2xl font-medium"><i class="pr-3 fa fa-comment"></i>{{ comments|length }} Comments</h3>
+        <h3 class="my-6 text-2xl font-medium"><i class="pr-3 fa fa-comment"></i>{{ 'article.show.comments'|trans({'%count%': comments|length}) }}</h3>
 
         <div class="flex items-center flex-shrink-0 mb-[40px]">
             <img class="rounded-full h-10 w-10" src="{{ asset('images/profile-img.png') }}">
@@ -83,12 +83,4 @@
         {% endfor %}
     </div>
 </div>
-
-
-{% endblock %}
-
-{% block javascripts %}
-    {{ parent() }}
-
-    <script src="{{ asset('js/article_show.js') }}"></script>
 {% endblock %}
