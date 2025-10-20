@@ -11,6 +11,7 @@ return static function (ContainerConfigurator $container): void {
             service('translation.locale_switcher'),
             param('kernel.default_locale'),
             abstract_arg('translation class'),
+            service('doctrine'),
         ])
         ->alias(ObjectTranslator::class, 'alp.object_translator')
     ;
