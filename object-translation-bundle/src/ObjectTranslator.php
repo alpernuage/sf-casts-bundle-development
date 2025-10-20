@@ -5,6 +5,7 @@ namespace Alp\ObjectTranslationBundle;
 use Alp\ObjectTranslationBundle\Mapping\Translatable;
 use Alp\ObjectTranslationBundle\Model\Translation;
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Translation\LocaleAwareInterface;
 
 final class ObjectTranslator
@@ -16,6 +17,7 @@ final class ObjectTranslator
         private string $defaultLocale,
         private string $translationClass,
         private ManagerRegistry $doctrine,
+        private CacheInterface $cache
     ) {
         $this->translatedObjects = new \WeakMap();
     }
@@ -63,19 +65,21 @@ final class ObjectTranslator
 
         $id = reset($id);
 
-        /** @var Translation[] $translations */
-        $translations = $this->doctrine->getRepository($this->translationClass)->findBy([
-            'locale' => $locale,
-            'objectType' => $type,
-            'objectId' => $id,
-        ]);
+        return $this->cache->get("object_translation.{$locale}.{$type}.{$id}", function () use ($locale, $type, $id) {
+            /** @var Translation[] $translations */
+            $translations = $this->doctrine->getRepository($this->translationClass)->findBy([
+                'locale' => $locale,
+                'objectType' => $type,
+                'objectId' => $id,
+            ]);
 
-        $translationValues = [];
+            $translationValues = [];
 
-        foreach ($translations as $translation) {
-            $translationValues[$translation->field] = $translation->value;
-        }
+            foreach ($translations as $translation) {
+                $translationValues[$translation->field] = $translation->value;
+            }
 
-        return $translationValues;
+            return $translationValues;
+        });
     }
 }
