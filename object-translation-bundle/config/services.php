@@ -13,7 +13,6 @@ return static function (ContainerConfigurator $container): void {
             param('kernel.default_locale'),
             abstract_arg('translation class'),
             service('doctrine'),
-            service('cache.app'),
         ])
         ->tag('twig.runtime')
         ->alias(ObjectTranslator::class, 'alp.object_translator')

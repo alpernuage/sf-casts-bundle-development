@@ -5,6 +5,7 @@ namespace Alp\ObjectTranslationBundle;
 use Alp\ObjectTranslationBundle\Mapping\Translatable;
 use Alp\ObjectTranslationBundle\Model\Translation;
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Component\Cache\Adapter\NullAdapter;
 use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
@@ -19,9 +20,12 @@ final class ObjectTranslator
         private string $defaultLocale,
         private string $translationClass,
         private ManagerRegistry $doctrine,
-        private CacheInterface $cache
+        ?CacheInterface $cache = null,
+        private ?int $cacheTtl = null
     ) {
+        $this->cache = $cache ?? new NullAdapter();
         $this->translatedObjects = new \WeakMap();
+        $this->cacheTtl = $cacheTtl;
     }
 
     /**
@@ -73,6 +77,10 @@ final class ObjectTranslator
                     'object-translation',
                     'object-translation-' . $type,
                 ]);
+            }
+
+            if (null !== $this->cacheTtl) {
+                $item->expiresAfter($this->cacheTtl);
             }
 
             /** @var Translation[] $translations */
