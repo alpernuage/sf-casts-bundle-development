@@ -6,6 +6,8 @@ use Alp\ObjectTranslationBundle\Mapping\Translatable;
 use Alp\ObjectTranslationBundle\Model\Translation;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Contracts\Cache\CacheInterface;
+use Symfony\Contracts\Cache\ItemInterface;
+use Symfony\Contracts\Cache\TagAwareCacheInterface;
 use Symfony\Contracts\Translation\LocaleAwareInterface;
 
 final class ObjectTranslator
@@ -65,7 +67,14 @@ final class ObjectTranslator
 
         $id = reset($id);
 
-        return $this->cache->get("object_translation.{$locale}.{$type}.{$id}", function () use ($locale, $type, $id) {
+        return $this->cache->get("object_translation.{$locale}.{$type}.{$id}", function (ItemInterface $item) use ($locale, $type, $id) {
+            if ($this->cache instanceof TagAwareCacheInterface) {
+                $item->tag([
+                    'object-translation',
+                    'object-translation-' . $type,
+                ]);
+            }
+
             /** @var Translation[] $translations */
             $translations = $this->doctrine->getRepository($this->translationClass)->findBy([
                 'locale' => $locale,
